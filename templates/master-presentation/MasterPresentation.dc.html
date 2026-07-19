@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Master Presentation" description="Wozku editorial proposal deck — cover, data monument, and closing slides, fully editable" -->
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+  body{margin:0;background:#e9e9e7}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:40px;padding:48px 24px}
+  .slide{position:relative;width:1280px;height:720px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,20,.04),0 24px 48px -16px rgba(15,23,20,.16);font-family:var(--font-sans)}
+  .grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--border-subtle) 1px,transparent 1px);background-size:80px 80px}
+  .glow{position:absolute;top:-200px;right:-200px;width:900px;height:900px;z-index:0;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--brand-500) 8%,transparent),transparent 70%)}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:var(--brand-600)}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--brand-500)}
+  .hud{position:absolute;top:44px;left:56px;right:56px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--neutral-500);border-bottom:1px solid var(--neutral-200);padding-bottom:16px;z-index:10}
+  .disp{font-family:var(--font-display);font-weight:700;letter-spacing:-.05em;line-height:.88;color:var(--neutral-900)}
+</style>
+</helmet>
+<div class="deck">
+
+  <section class="slide" style="background:#fff">
+    <div class="grid"></div><div class="glow"></div>
+    <div class="hud"><span>Client Name</span><span>2026 // Version 1.0</span></div>
+    <div style="position:relative;z-index:10;padding:190px 100px 0">
+      <div class="eyebrow">Presentation Subtitle</div>
+      <h1 class="disp" style="font-size:118px;margin:24px 0 0">Master Primary<br><span style="color:var(--neutral-300)">Heading.</span></h1>
+      <div style="margin-top:64px;display:flex;align-items:center;gap:32px">
+        <div style="width:90px;height:1px;background:var(--brand-500)"></div>
+        <p style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:var(--neutral-500);max-width:560px;margin:0">A one-line editorial tagline that frames the proposal for the reader.</p>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:44px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;z-index:10;font-family:var(--font-mono);font-size:10px;color:var(--neutral-400)">
+      <span>PROPRIETARY AND CONFIDENTIAL</span>
+      <img src="../../assets/logo-black.png" alt="Wozku" style="height:22px">
+    </div>
+  </section>
+
+  <section class="slide" style="background:#fff">
+    <div class="grid"></div><div class="glow" style="top:50%;left:50%;right:auto;transform:translate(-50%,-50%)"></div>
+    <div style="position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:100px">
+      <div class="eyebrow">Performance Metric</div>
+      <div class="disp" style="font-size:280px;letter-spacing:-.07em;line-height:.8;display:flex;align-items:baseline;margin-top:24px">000.0<span style="color:var(--brand-500);font-size:.3em;margin-left:10px">M</span></div>
+      <h3 class="disp" style="font-size:44px;font-weight:600;margin:0">Primary Performance Variable Title.</h3>
+      <p style="margin-top:36px;max-width:640px;font-size:22px;line-height:1.5;color:var(--neutral-500)">Supporting context for the headline number — where it comes from and why it matters.</p>
+    </div>
+  </section>
+
+  <section class="slide" style="background:#000;color:#fff">
+    <img src="../../assets/logo-white.png" alt="Wozku" style="position:absolute;top:44px;left:56px;height:22px;z-index:10">
+    <div style="position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:100px">
+      <div class="eyebrow">Next Steps</div>
+      <h1 class="disp" style="font-size:160px;color:#fff;margin:24px 0 32px">Thank You.</h1>
+      <p style="font-size:20px;color:rgba(255,255,255,.5);max-width:720px;line-height:1.5;margin:0 0 44px">Closing note — what happens next and any materials to follow.</p>
+      <div style="display:flex;gap:72px;font-family:var(--font-mono);font-size:15px;letter-spacing:.05em">
+        <span>hello@wozku.com</span><span>@wozku</span><span>www.wozku.com</span>
+      </div>
+    </div>
+    <div class="disp" style="position:absolute;bottom:-70px;right:-30px;font-size:420px;color:rgba(255,255,255,.02);z-index:0">14</div>
+  </section>
+
+</div>
+
+</x-dc>
+</body>
+</html>
