@@ -94,7 +94,7 @@ function ColorTable({ rows, push }) {
     rows.map((r, i) => React.createElement('div', {
       key: r.token, onClick: () => copy(r.token, push), title: 'Copy token',
       style: { display: 'grid', gridTemplateColumns: '48px 1fr 130px 130px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
-      React.createElement('span', { style: { width: 34, height: 34, borderRadius: 6, background: r.hex, border: '1px solid var(--border-default)' } }),
+      React.createElement('span', { style: { width: 34, height: 34, borderRadius: 0, background: r.hex, border: '1px solid var(--border-default)' } }),
       React.createElement('span', { style: { color: 'var(--text-primary)', fontWeight: 500 } }, r.token),
       React.createElement('span', { style: { color: 'var(--text-secondary)', textTransform: 'uppercase' } }, r.hex),
       React.createElement('span', { style: { color: 'var(--text-muted)' } }, r.rgb),
@@ -105,7 +105,7 @@ function AliasTable({ push }) {
     ALIASES.map((a, i) => React.createElement('div', {
       key: a[0], onClick: () => copy(a[0], push), title: 'Copy token',
       style: { display: 'grid', gridTemplateColumns: '48px 1fr 160px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
-      React.createElement('span', { style: { width: 34, height: 34, borderRadius: 6, background: `var(${a[0]})`, border: '1px solid var(--border-default)' } }),
+      React.createElement('span', { style: { width: 34, height: 34, borderRadius: 0, background: `var(${a[0]})`, border: '1px solid var(--border-default)' } }),
       React.createElement('span', { style: { color: 'var(--text-primary)', fontWeight: 500 } }, a[0]),
       React.createElement('span', { style: { color: 'var(--text-muted)' } }, '→ ' + a[1]),
       React.createElement('span', { style: { color: 'var(--text-faint)', display: 'inline-flex' } }, React.createElement(Icon, { name: 'copy', size: 14 })))));
