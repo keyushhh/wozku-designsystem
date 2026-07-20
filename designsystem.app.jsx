@@ -155,16 +155,23 @@ function TypeTester({ push }) {
         React.createElement('div', { style: { fontFamily: fam, fontSize: size, fontWeight: weight, letterSpacing: tr, lineHeight: 1.1, color: 'var(--text-primary)', wordBreak: 'break-word' } }, text || 'Type something above…')))));
 }
 
+function FontDownload({ href, name }) {
+  const [h, setH] = React.useState(false);
+  return React.createElement('a', { href, download: true, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: 'Download the ' + name + ' family (.zip — OTF/TTF/WebFonts + license)', style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
+    'Download',
+    React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
+}
+
 function TypeSection({ push }) {
-  const fonts = [['Space Grotesk','var(--font-display)','Display · headlines · numerals'],['Satoshi','var(--font-sans)','Interface · body · forms'],['JetBrains Mono','var(--font-mono)','Labels · metadata · numbers']];
+  const fonts = [['Space Grotesk','var(--font-display)','Display · headlines · numerals','assets/fonts/SpaceGrotesk.zip'],['Satoshi','var(--font-sans)','Interface · body · forms','assets/fonts/Satoshi.zip'],['JetBrains Mono','var(--font-mono)','Labels · metadata · numbers','assets/fonts/JetBrainsMono.zip']];
   return React.createElement(Section, { id: 'type', kicker: 'Foundations', title: 'Typography', intro: 'Three families, three strict roles. Space Grotesk leads, Satoshi carries the reading, JetBrains Mono handles metadata. Try the tester below.' },
     React.createElement(TypeTester, { push }),
-    fonts.map(([name, fam, role]) => React.createElement(Panel, { key: name, style: { marginBottom: 16 } },
-      React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 18 } },
+    fonts.map(([name, fam, role, zip]) => React.createElement(Panel, { key: name, style: { marginBottom: 16 } },
+      React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 } },
         React.createElement('div', null,
           React.createElement('div', { style: { fontFamily: fam, fontSize: 30, fontWeight: 600, color: 'var(--text-primary)' } }, name),
           React.createElement('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', marginTop: 4 } }, role)),
-        React.createElement('code', { onClick: () => copy(fam, push), style: { cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-brand)' } }, fam)),
+        React.createElement(FontDownload, { href: zip, name })),
       React.createElement('div', { style: { fontFamily: fam, color: 'var(--text-primary)', lineHeight: 1.5 } },
         React.createElement('div', { style: { fontSize: 22 } }, GLYPHS.upper),
         React.createElement('div', { style: { fontSize: 22 } }, GLYPHS.lower),

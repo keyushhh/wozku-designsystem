@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"WozkuDesignSystem_e71b95","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"UploadZone","sourcePath":"components/forms/UploadZone.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Eyebrow","sourcePath":"components/presentation/Eyebrow.jsx"},{"name":"HudBar","sourcePath":"components/presentation/HudBar.jsx"},{"name":"MetricValue","sourcePath":"components/presentation/MetricValue.jsx"},{"name":"SlideFrame","sourcePath":"components/presentation/SlideFrame.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"ab61340d3833","components/core/Button.jsx":"657f977793e9","components/core/Card.jsx":"f9b70afda207","components/core/Icon.jsx":"54b295f2f9fd","components/core/IconButton.jsx":"ffe2cc24d957","components/feedback/Toast.jsx":"3abb6ddcc1f1","components/feedback/Tooltip.jsx":"e4bec5c1dd78","components/forms/Checkbox.jsx":"0114f8786dc8","components/forms/Input.jsx":"2f35def02ef8","components/forms/Radio.jsx":"0395b06da280","components/forms/Select.jsx":"1461c17605c1","components/forms/Switch.jsx":"4a2ab1380db2","components/forms/UploadZone.jsx":"10b22e2b2593","components/navigation/Tabs.jsx":"227f4daa0d2a","components/presentation/Eyebrow.jsx":"1591a5b72bb6","components/presentation/HudBar.jsx":"f4bcc659ba74","components/presentation/MetricValue.jsx":"56d8f588d961","components/presentation/SlideFrame.jsx":"29d8c3ac7f46","designsystem.app.jsx":"3ce6f4e93928","slides/slideRenderers.jsx":"55696c241cc3","ui_kits/master-template-generator/Sidebar.jsx":"5406da66c3cf"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"WozkuDesignSystem_e71b95","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"UploadZone","sourcePath":"components/forms/UploadZone.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Eyebrow","sourcePath":"components/presentation/Eyebrow.jsx"},{"name":"HudBar","sourcePath":"components/presentation/HudBar.jsx"},{"name":"MetricValue","sourcePath":"components/presentation/MetricValue.jsx"},{"name":"SlideFrame","sourcePath":"components/presentation/SlideFrame.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"ab61340d3833","components/core/Button.jsx":"657f977793e9","components/core/Card.jsx":"f9b70afda207","components/core/Icon.jsx":"54b295f2f9fd","components/core/IconButton.jsx":"ffe2cc24d957","components/feedback/Toast.jsx":"3abb6ddcc1f1","components/feedback/Tooltip.jsx":"e4bec5c1dd78","components/forms/Checkbox.jsx":"0114f8786dc8","components/forms/Input.jsx":"2f35def02ef8","components/forms/Radio.jsx":"0395b06da280","components/forms/Select.jsx":"1461c17605c1","components/forms/Switch.jsx":"4a2ab1380db2","components/forms/UploadZone.jsx":"10b22e2b2593","components/navigation/Tabs.jsx":"227f4daa0d2a","components/presentation/Eyebrow.jsx":"1591a5b72bb6","components/presentation/HudBar.jsx":"f4bcc659ba74","components/presentation/MetricValue.jsx":"56d8f588d961","components/presentation/SlideFrame.jsx":"29d8c3ac7f46","designsystem.app.jsx":"42e465a79d7c","slides/slideRenderers.jsx":"55696c241cc3","ui_kits/master-template-generator/Sidebar.jsx":"5406da66c3cf"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -2102,10 +2102,46 @@ function TypeTester({
     }
   }, text || 'Type something above…')))));
 }
+function FontDownload({
+  href,
+  name
+}) {
+  const [h, setH] = React.useState(false);
+  return React.createElement('a', {
+    href,
+    download: true,
+    onMouseEnter: () => setH(true),
+    onMouseLeave: () => setH(false),
+    title: 'Download the ' + name + ' family (.zip — OTF/TTF/WebFonts + license)',
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 9,
+      textDecoration: 'none',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 11,
+      letterSpacing: '0.14em',
+      textTransform: 'uppercase',
+      whiteSpace: 'nowrap',
+      color: h ? 'var(--pure-white)' : 'var(--text-primary)',
+      background: h ? 'var(--brand-600)' : 'transparent',
+      border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'),
+      padding: '9px 16px',
+      transition: 'background .15s ease, color .15s ease, border-color .15s ease',
+      cursor: 'pointer'
+    }
+  }, 'Download', React.createElement('span', {
+    style: {
+      fontSize: 14,
+      lineHeight: 1,
+      color: h ? 'var(--pure-white)' : 'var(--text-brand)'
+    }
+  }, '↓'));
+}
 function TypeSection({
   push
 }) {
-  const fonts = [['Space Grotesk', 'var(--font-display)', 'Display · headlines · numerals'], ['Satoshi', 'var(--font-sans)', 'Interface · body · forms'], ['JetBrains Mono', 'var(--font-mono)', 'Labels · metadata · numbers']];
+  const fonts = [['Space Grotesk', 'var(--font-display)', 'Display · headlines · numerals', 'assets/fonts/SpaceGrotesk.zip'], ['Satoshi', 'var(--font-sans)', 'Interface · body · forms', 'assets/fonts/Satoshi.zip'], ['JetBrains Mono', 'var(--font-mono)', 'Labels · metadata · numbers', 'assets/fonts/JetBrainsMono.zip']];
   return React.createElement(Section, {
     id: 'type',
     kicker: 'Foundations',
@@ -2113,7 +2149,7 @@ function TypeSection({
     intro: 'Three families, three strict roles. Space Grotesk leads, Satoshi carries the reading, JetBrains Mono handles metadata. Try the tester below.'
   }, React.createElement(TypeTester, {
     push
-  }), fonts.map(([name, fam, role]) => React.createElement(Panel, {
+  }), fonts.map(([name, fam, role, zip]) => React.createElement(Panel, {
     key: name,
     style: {
       marginBottom: 16
@@ -2122,7 +2158,7 @@ function TypeSection({
     style: {
       display: 'flex',
       justifyContent: 'space-between',
-      alignItems: 'baseline',
+      alignItems: 'center',
       marginBottom: 18
     }
   }, React.createElement('div', null, React.createElement('div', {
@@ -2139,15 +2175,10 @@ function TypeSection({
       color: 'var(--text-muted)',
       marginTop: 4
     }
-  }, role)), React.createElement('code', {
-    onClick: () => copy(fam, push),
-    style: {
-      cursor: 'pointer',
-      fontFamily: 'var(--font-mono)',
-      fontSize: 12,
-      color: 'var(--text-brand)'
-    }
-  }, fam)), React.createElement('div', {
+  }, role)), React.createElement(FontDownload, {
+    href: zip,
+    name
+  })), React.createElement('div', {
     style: {
       fontFamily: fam,
       color: 'var(--text-primary)',
