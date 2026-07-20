@@ -1,4 +1,4 @@
-/* Master Template Generator — sidebar. Grouped slide nav with hover row
+/* Master Template Generator - sidebar. Grouped slide nav with hover row
    actions, Source Material upload, Generate + Share. Exposes window.WozkuKit.Sidebar. */
 (function () {
   const NS = window.WozkuDesignSystem_e71b95;
@@ -27,7 +27,7 @@
       },
     },
       h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 12, padding: '9px 12px', flex: 1, minWidth: 0 } },
-        h('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', minWidth: 24, color: active ? 'var(--brand-600)' : slide.hidden ? 'var(--neutral-300)' : 'var(--neutral-400)' } }, slide.hidden ? '—' : num),
+        h('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', minWidth: 24, color: active ? 'var(--brand-600)' : slide.hidden ? 'var(--neutral-300)' : 'var(--neutral-400)' } }, slide.hidden ? '-' : num),
         h('span', { style: { fontFamily: 'var(--font-sans)', fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textDecoration: slide.hidden ? 'line-through' : 'none', fontWeight: active ? 600 : 400, color: active ? 'var(--brand-700)' : slide.hidden ? 'var(--neutral-300)' : hover ? 'var(--neutral-900)' : 'var(--neutral-500)' } }, slide.title)),
       (hover || slide.hidden) && h('div', { onClick: (e) => e.stopPropagation(), style: { position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', display: 'flex', gap: 2, background: active ? 'var(--brand-50)' : 'var(--neutral-100)', paddingLeft: 4 } },
         h(IconButton, { icon: slide.hidden ? 'eye-off' : 'eye', label: slide.hidden ? 'Show' : 'Hide', onClick: () => onToggleHidden(slide.idx) }),

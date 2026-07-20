@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from '../core/Icon';
 
 /**
- * Toast — flat status notification. Tone-tinted left keyline + icon, ink body.
+ * Toast - flat status notification. Tone-tinted left keyline + icon, ink body.
  * A single inline toast card (compose your own stack/timer around it).
  */
 const TONES = {

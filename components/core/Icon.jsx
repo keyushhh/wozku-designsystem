@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Wozku icon wrapper — a small, curated set of Lucide line glyphs used across
+ * Wozku icon wrapper - a small, curated set of Lucide line glyphs used across
  * the product, exposed by name so kits reference `<Icon name="share" />`
  * instead of inlining SVG. Stroke-based, currentColor, 24-viewport.
  */

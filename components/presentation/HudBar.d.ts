@@ -12,7 +12,7 @@ export interface HudBarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Slide top HUD — mono label + number over a hairline rule.
+ * Slide top HUD - mono label + number over a hairline rule.
  * @dsCard group="Components"
  */
 export function HudBar(props: HudBarProps): JSX.Element;

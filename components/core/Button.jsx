@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from './Icon';
 
 /**
- * Wozku Button — the product's action primitive. Editorial, mostly square
+ * Wozku Button - the product's action primitive. Editorial, mostly square
  * (radius-sharp) corners; the primary CTA is neutral-900, the brand variant
  * carries emerald. Values lifted verbatim from GeneratorSidebar / toolbar.
  */

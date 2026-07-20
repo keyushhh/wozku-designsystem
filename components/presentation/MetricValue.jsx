@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * MetricValue — the oversized "data monument" numeral with an emerald unit and
+ * MetricValue - the oversized "data monument" numeral with an emerald unit and
  * a display heading. The presentation's signature statistic treatment.
  */
 

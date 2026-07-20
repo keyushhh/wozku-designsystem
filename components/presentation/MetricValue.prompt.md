@@ -1,4 +1,4 @@
-Oversized "data monument" statistic — huge display numeral, emerald unit, display heading.
+Oversized "data monument" statistic - huge display numeral, emerald unit, display heading.
 
 ```jsx
 <MetricValue value="2.0" unit="M" heading="Total potential reach in one campaign week." />

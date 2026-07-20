@@ -1,4 +1,4 @@
-Flat container surface — hairline border, white or subtle fill, shadow only when raised. The system prefers spacing + contrast over elevation.
+Flat container surface - hairline border, white or subtle fill, shadow only when raised. The system prefers spacing + contrast over elevation.
 
 ```jsx
 <Card>Default white card</Card>

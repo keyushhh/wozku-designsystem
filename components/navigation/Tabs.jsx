@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Tabs — underline tab bar. Active tab carries an emerald underline + ink
+ * Tabs - underline tab bar. Active tab carries an emerald underline + ink
  * label; the rest are muted. Controlled via `value`/`onChange` or uncontrolled.
  */
 export function Tabs({ tabs = [], value, defaultValue, onChange, style, ...rest }) {

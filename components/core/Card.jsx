@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Card — flat surface primitive. Hairline border, white or subtle fill, soft
+ * Card - flat surface primitive. Hairline border, white or subtle fill, soft
  * shadow only when raised. Square corners for in-product/editorial contexts;
  * pass radius="lg" for web surfaces.
  */

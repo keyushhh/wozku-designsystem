@@ -3,7 +3,7 @@ import React from 'react';
 export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: React.ReactNode;
   message?: React.ReactNode;
-  /** Tone — sets keyline + icon. */
+  /** Tone - sets keyline + icon. */
   tone?: 'success' | 'error' | 'info' | 'brand';
   /** Show a dismiss button. */
   onClose?: () => void;

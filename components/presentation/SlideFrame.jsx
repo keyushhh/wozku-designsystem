@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * SlideFrame — the 1920×1080 slide shell. Renders the exact editorial canvas
+ * SlideFrame - the 1920×1080 slide shell. Renders the exact editorial canvas
  * the Master Presentation uses (white or pure-black), with the optional
  * hairline grid overlay and radial emerald glow, then auto-scales to fit its
  * container width so slides can preview at any size. `fit="none"` renders at

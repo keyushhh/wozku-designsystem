@@ -1,5 +1,5 @@
 /* ============================================================
-   WOZKU DESIGN SYSTEM — global entry point
+   WOZKU DESIGN SYSTEM - global entry point
    Consumers link THIS file only. It is a manifest of @imports;
    no rules live here. Everything reachable from these imports
    (tokens + @font-face) ships to consuming projects.

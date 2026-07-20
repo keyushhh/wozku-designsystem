@@ -1,5 +1,5 @@
 /* ============================================================
-   WOZKU — WEBFONTS
+   WOZKU - WEBFONTS
    Space Grotesk + JetBrains Mono via Google Fonts, Satoshi via
    Fontshare. These CDN stylesheets declare the @font-face rules
    the design system ships. Matches the product's index.html
@@ -9,7 +9,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import url("https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap");
 
-/* ---- Satoshi — bundled locally (project font files) so the family
+/* ---- Satoshi - bundled locally (project font files) so the family
    ships with the design system and works offline. Weights match the
    Fontshare import above; the CDN line remains as a network fallback. ---- */
 @font-face{font-family:"Satoshi";font-style:normal;font-weight:300;font-display:swap;src:url("../assets/fonts/satoshi/Satoshi-Light.woff2") format("woff2")}

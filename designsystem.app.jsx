@@ -1,4 +1,4 @@
-/* Wozku Design System — single-page documentation site.
+/* Wozku Design System - single-page documentation site.
    Renders foundations (token tables w/ copy + Figma export), the full
    component library across states, and pattern links. Depends on the DS
    bundle (window.WozkuDesignSystem_e71b95). */
@@ -46,11 +46,11 @@ const TYPE_SCALE = [
 ];
 const famOf = (name) => name === 'Satoshi' ? 'var(--font-sans)' : name === 'JetBrains Mono' ? 'var(--font-mono)' : 'var(--font-display)';
 const SPACING = [['1','4px','0.25rem'],['2','8px','0.5rem'],['3','12px','0.75rem'],['4','16px','1rem'],['5','20px','1.25rem'],['6','24px','1.5rem'],['8','32px','2rem'],['10','40px','2.5rem'],['12','48px','3rem'],['16','64px','4rem'],['20','80px','5rem'],['24','96px','6rem']];
-const RADII = [['sharp','0px','All containers — cards, inputs, buttons, dialogs, panels'],['full','9999px','Only round elements — avatars, status dots, the switch']];
+const RADII = [['sharp','0px','All containers - cards, inputs, buttons, dialogs, panels'],['full','9999px','Only round elements - avatars, status dots, the switch']];
 const SHADOWS = [['xs','0 1px 2px rgb(0 0 0 / .05)'],['sm','0 1px 3px rgb(0 0 0 / .1)'],['md','0 4px 6px rgb(0 0 0 / .1)'],['soft','0 1px 2px …, 0 12px 32px -12px …'],['lift','0 2px 4px …, 0 24px 48px -16px …']];
-const MOTION = [['fast','150ms','micro — hover, color'],['normal','200ms','controls, toggles'],['slow','300ms','panels, overlays'],['slower','500ms','page / route transitions']];
-const EASING = [['standard','cubic-bezier(.4,0,.2,1)','Default — most transitions'],['entrance','cubic-bezier(0,0,.2,1)','Elements arriving / fading in'],['exit','cubic-bezier(.4,0,1,1)','Elements leaving / fading out']];
-const GLYPHS = { upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower:'abcdefghijklmnopqrstuvwxyz', num:'0123456789', punct:'& # $ € % @ ! ? * — · ( ) / +' };
+const MOTION = [['fast','150ms','micro - hover, color'],['normal','200ms','controls, toggles'],['slow','300ms','panels, overlays'],['slower','500ms','page / route transitions']];
+const EASING = [['standard','cubic-bezier(.4,0,.2,1)','Default - most transitions'],['entrance','cubic-bezier(0,0,.2,1)','Elements arriving / fading in'],['exit','cubic-bezier(.4,0,1,1)','Elements leaving / fading out']];
+const GLYPHS = { upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower:'abcdefghijklmnopqrstuvwxyz', num:'0123456789', punct:'& # $ € % @ ! ? * - · ( ) / +' };
 const ICONS = ['share','download','upload','eye','eye-off','plus','trash','edit','reset','chevron-down','chevron-right','check','check-circle','link','external-link','x','copy','search','filter','settings','user','bell','mail','calendar','clock','folder','bar-chart','star','info','alert-triangle','arrow-right','arrow-left','more-horizontal'];
 
 const NAV = [
@@ -139,7 +139,7 @@ function TypeTester({ push }) {
   ];
   return React.createElement(Panel, { style: { marginBottom: 24, background: 'var(--neutral-50)' } },
     React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-      React.createElement(Sub, { }, 'Type tester — see how it feels'),
+      React.createElement(Sub, { }, 'Type tester - see how it feels'),
       React.createElement('button', { onClick: () => copy(text, push), style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 10px', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' } }, React.createElement(Icon, { name: 'copy', size: 13 }), 'Copy text')),
     React.createElement('div', { style: { display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap', margin: '16px 0 20px' } },
       React.createElement('div', { style: { flex: '1 1 320px' } }, React.createElement(Input, { label: 'Your text', value: text, onChange: (e) => setText(e.target.value), placeholder: 'Type anything…' })),
@@ -157,7 +157,7 @@ function TypeTester({ push }) {
 
 function FontDownload({ href, name }) {
   const [h, setH] = React.useState(false);
-  return React.createElement('a', { href, download: true, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: 'Download the ' + name + ' family (.zip — OTF/TTF/WebFonts + license)', style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
+  return React.createElement('a', { href, download: true, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: 'Download the ' + name + ' family (.zip - OTF/TTF/WebFonts + license)', style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
     'Download',
     React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
 }
@@ -176,7 +176,7 @@ function TypeSection({ push }) {
         React.createElement('div', { style: { fontSize: 22 } }, GLYPHS.upper),
         React.createElement('div', { style: { fontSize: 22 } }, GLYPHS.lower),
         React.createElement('div', { style: { fontSize: 22, color: 'var(--text-secondary)' } }, GLYPHS.num + '   ' + GLYPHS.punct)))),
-    React.createElement(Sub, null, 'Type scale — each role in its real family'),
+    React.createElement(Sub, null, 'Type scale - each role in its real family'),
     React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
       TYPE_SCALE.map((t, i) => React.createElement('div', { key: t[0], style: { display: 'grid', gridTemplateColumns: '210px 1fr 210px', alignItems: 'center', gap: 20, padding: '16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none' } },
         React.createElement('div', null,
@@ -195,7 +195,7 @@ function SpacingSection() {
         React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', textAlign: 'right' } }, `${s[1]} · ${s[2]}`)))));
 }
 function RadiusSection() {
-  return React.createElement(Section, { id: 'radius', kicker: 'Foundations', title: 'Corner Radius', intro: 'The system is sharp by design — every container is 0 for an editorial, print-like feel. The only exception is genuinely round elements (avatars, dots, the switch), which use full.' },
+  return React.createElement(Section, { id: 'radius', kicker: 'Foundations', title: 'Corner Radius', intro: 'The system is sharp by design; every container is 0 for an editorial, print-like feel. The only exception is genuinely round elements (avatars, dots, the switch), which use full.' },
     React.createElement('div', { style: { display: 'flex', gap: 20, flexWrap: 'wrap' } },
       RADII.map((r) => React.createElement('div', { key: r[0], style: { textAlign: 'center' } },
         React.createElement('div', { style: { width: 92, height: 68, background: 'var(--neutral-100)', border: '1px solid var(--border-strong)', borderRadius: r[1] === '9999px' ? 34 : r[1] } }),
@@ -203,7 +203,7 @@ function RadiusSection() {
         React.createElement('div', { style: { fontSize: 11, color: 'var(--text-muted)', marginTop: 2 } }, r[2])))));
 }
 function ElevationSection() {
-  return React.createElement(Section, { id: 'elevation', kicker: 'Foundations', title: 'Elevation', intro: 'The interface leans on spacing and contrast. Shadows stay soft and rare — two editorial lifts for raised surfaces.' },
+  return React.createElement(Section, { id: 'elevation', kicker: 'Foundations', title: 'Elevation', intro: 'The interface leans on spacing and contrast. Shadows stay soft and rare - two editorial lifts for raised surfaces.' },
     React.createElement('div', { style: { display: 'flex', gap: 28, flexWrap: 'wrap', background: 'var(--neutral-50)', padding: 32, border: '1px solid var(--border-default)' } },
       SHADOWS.map((s) => React.createElement('div', { key: s[0], style: { textAlign: 'center' } },
         React.createElement('div', { style: { width: 130, height: 78, background: '#fff', border: '1px solid var(--border-subtle)', borderRadius: 0, boxShadow: `var(--shadow-${s[0]})` } }),
@@ -212,7 +212,7 @@ function ElevationSection() {
 function MotionSection() {
   const [go, setGo] = useState(false);
   useEffect(() => { const t = setInterval(() => setGo((g) => !g), 900); return () => clearInterval(t); }, []);
-  return React.createElement(Section, { id: 'motion', kicker: 'Foundations', title: 'Motion', intro: 'Subtle, intentional, premium. 150–300ms with a standard ease — fades and gentle shifts, never bounces.' },
+  return React.createElement(Section, { id: 'motion', kicker: 'Foundations', title: 'Motion', intro: 'Subtle, intentional, premium. 150–300ms with a standard ease - fades and gentle shifts, never bounces.' },
     React.createElement(Panel, null,
       React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24 } },
         React.createElement('div', { style: { position: 'relative', flex: 1, height: 8, background: 'var(--neutral-100)' } },
@@ -247,7 +247,7 @@ function MotionSection() {
           React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' } }, 'fade \u00b7 entrance')))));
 }
 function IconsSection({ push }) {
-  return React.createElement(Section, { id: 'icons', kicker: 'Foundations', title: 'Iconography', intro: 'Lucide line icons — 2px stroke, round caps, currentColor. Click a glyph to copy its name.' },
+  return React.createElement(Section, { id: 'icons', kicker: 'Foundations', title: 'Iconography', intro: 'Lucide line icons - 2px stroke, round caps, currentColor. Click a glyph to copy its name.' },
     React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 12 } },
       ICONS.map((n) => React.createElement('button', { key: n, onClick: () => copy(n, push), style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: '20px 8px', border: '1px solid var(--border-default)', background: 'var(--surface-default)', cursor: 'pointer', color: 'var(--text-primary)' } },
         React.createElement(Icon, { name: n, size: 22 }),
@@ -261,7 +261,7 @@ function Swatch({ label, children }) {
 }
 function ButtonsSection() {
   const variants = ['primary','brand','secondary','outline','ghost','danger'];
-  return React.createElement(Section, { id: 'buttons', kicker: 'Components', title: 'Buttons', intro: 'The action primitive. Hover, focus, and press are live — interact with them. Six variants, three sizes, sharp corners.' },
+  return React.createElement(Section, { id: 'buttons', kicker: 'Components', title: 'Buttons', intro: 'The action primitive. Hover, focus, and press are live; interact with them. Six variants, three sizes, sharp corners.' },
     React.createElement(Sub, null, 'Variants (hover / focus / press are live)'),
     React.createElement(Panel, null, React.createElement('div', { style: { display: 'flex', gap: 12, flexWrap: 'wrap' } }, variants.map((v) => React.createElement(Button, { key: v, variant: v }, v[0].toUpperCase() + v.slice(1))))),
     React.createElement(Sub, null, 'Sizes'),
@@ -308,7 +308,7 @@ function BadgesSection() {
         React.createElement(Badge, { tone: 'success', dot: true }, 'Active'), React.createElement(Badge, { tone: 'neutral', shape: 'square' }, 'Draft'))));
 }
 function CardsSection() {
-  return React.createElement(Section, { id: 'cards', kicker: 'Components', title: 'Cards', intro: 'Flat container surfaces — hairline borders, shadow only when raised. Structure from spacing, not elevation.' },
+  return React.createElement(Section, { id: 'cards', kicker: 'Components', title: 'Cards', intro: 'Flat container surfaces - hairline borders, shadow only when raised. Structure from spacing, not elevation.' },
     React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16 } },
       [['default','flat','Default surface'],['subtle','flat','Warm editorial panel'],['default','soft','Soft elevation']].map(([s, e, l], i) =>
         React.createElement(Card, { key: i, surface: s, elevation: e, radius: 'sharp' },
@@ -332,7 +332,7 @@ function FeedbackSection() {
         React.createElement(Toast, { tone: 'error', title: 'Import failed', message: 'Missing required frontmatter: client.' }))));
 }
 function PresentationSection() {
-  return React.createElement(Section, { id: 'presentation', kicker: 'Components', title: 'Presentation primitives', intro: 'The editorial building blocks of the Master Presentation — the deck is its own design system on top of these.' },
+  return React.createElement(Section, { id: 'presentation', kicker: 'Components', title: 'Presentation primitives', intro: 'The editorial building blocks of the Master Presentation; the deck is its own design system on top of these.' },
     React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 } },
       React.createElement(Panel, null, React.createElement(Sub, null, 'Eyebrow'), React.createElement(Eyebrow, null, 'Executive Summary'), React.createElement('div', { style: { height: 10 } }), React.createElement(Eyebrow, { size: 10 }, 'Part 01')),
       React.createElement(Panel, { style: { position: 'relative' } }, React.createElement(Sub, null, 'HUD bar'), React.createElement('div', { style: { position: 'relative', height: 40 } }, React.createElement(HudBar, { label: 'Strategic Context', num: '05', position: 'static' })))),
@@ -456,9 +456,9 @@ function App() {
         React.createElement(TabsSection, null),
         React.createElement(FeedbackSection, null),
         React.createElement(PresentationSection, null),
-        React.createElement(Section, { id: 'appshell', kicker: 'Patterns', title: 'App Shell', intro: 'The Master Template Generator — sidebar, slide nav, presentation canvas, and edit toolbar.' },
+        React.createElement(Section, { id: 'appshell', kicker: 'Patterns', title: 'App Shell', intro: 'The Master Template Generator - sidebar, slide nav, presentation canvas, and edit toolbar.' },
           React.createElement(PatternCard, { href: 'ui_kits/master-template-generator/index.html', tag: 'UI Kit', title: 'Master Template Generator', desc: 'The full interactive application shell, composed from these components.' })),
-        React.createElement(Section, { id: 'slidetemplates', kicker: 'Patterns', title: 'Slide Templates', intro: 'The 14-template Master Presentation — the editorial deck the product generates.' },
+        React.createElement(Section, { id: 'slidetemplates', kicker: 'Patterns', title: 'Slide Templates', intro: 'The 14-template Master Presentation - the editorial deck the product generates.' },
           React.createElement(PatternCard, { href: 'slides/index.html', tag: 'Deck', title: 'Master Presentation · 14 templates', desc: 'Cover, Executive Summary, Data Monument, Metrics, Roadmap, Quote, Exit and more.' })),
         React.createElement('footer', { style: { borderTop: '1px solid var(--border-default)', paddingTop: 28, marginTop: 24, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-faint)', display: 'flex', justifyContent: 'space-between' } },
           React.createElement('span', null, 'WOZKU DESIGN SYSTEM'),

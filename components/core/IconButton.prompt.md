@@ -1,4 +1,4 @@
-Square, icon-only control for row and toolbar actions — the hover-revealed hide/duplicate/delete buttons in the slide nav.
+Square, icon-only control for row and toolbar actions - the hover-revealed hide/duplicate/delete buttons in the slide nav.
 
 ```jsx
 <IconButton icon="eye" label="Hide slide" />

@@ -1,4 +1,4 @@
-Dashed drag-and-drop upload zone — the shell's "Source Material" input for Business Record Markdown.
+Dashed drag-and-drop upload zone - the shell's "Source Material" input for Business Record Markdown.
 
 ```jsx
 <UploadZone onFileSelect={(f) => importRecord(f)} />

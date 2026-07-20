@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Checkbox — square control with an emerald checked fill. Supports indeterminate.
+ * Checkbox - square control with an emerald checked fill. Supports indeterminate.
  */
 export function Checkbox({ label, checked, indeterminate = false, disabled = false, onChange, style, ...rest }) {
   const ref = React.useRef(null);

@@ -1,5 +1,5 @@
 /* ============================================================
-   WOZKU — COLOR TOKENS
+   WOZKU - COLOR TOKENS
    Light mode only. Emerald is the canonical brand color.
    Base primitives first, then semantic aliases so components
    target meaning, not palette steps.
@@ -82,7 +82,7 @@
   --info-700: #0369a1;
 
   /* ============================================================
-     SEMANTIC ALIASES — target meaning, not a palette step
+     SEMANTIC ALIASES - target meaning, not a palette step
      ============================================================ */
 
   /* Surfaces */

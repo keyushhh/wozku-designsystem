@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Radio — circular single-choice control with an emerald dot.
+ * Radio - circular single-choice control with an emerald dot.
  */
 export function Radio({ label, checked, disabled = false, onChange, name, value, style, ...rest }) {
   return (

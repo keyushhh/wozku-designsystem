@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * HudBar — the slide top HUD: mono label on the left, slide number on the
+ * HudBar - the slide top HUD: mono label on the left, slide number on the
  * right, separated from the body by a hairline rule. Absolutely positioned
  * inside a SlideFrame by default; pass `static` to flow it inline.
  */

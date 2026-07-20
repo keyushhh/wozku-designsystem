@@ -1,10 +1,10 @@
-# Master Presentation — slide templates
+# Master Presentation - slide templates
 
 The editorial slide language the Master Template Generator produces. Fourteen templates, recreated from `PresentationCanvas.tsx` and populated with the PlanView sample Business Record.
 
-- **`index.html`** — the full 14-slide deck, vertically stacked (open this to view).
-- **`slideRenderers.jsx`** — all 14 slide components, exported to `window.WozkuSlides`. Depends on the DS bundle (`SlideFrame`, `Eyebrow`, `HudBar`, `MetricValue`). Plain `React.createElement` (no JSX transform needed).
-- **`<Name>.html`** — one card per template for the Design System → Slides tab.
+- **`index.html`** - the full 14-slide deck, vertically stacked (open this to view).
+- **`slideRenderers.jsx`** - all 14 slide components, exported to `window.WozkuSlides`. Depends on the DS bundle (`SlideFrame`, `Eyebrow`, `HudBar`, `MetricValue`). Plain `React.createElement` (no JSX transform needed).
+- **`<Name>.html`** - one card per template for the Design System → Slides tab.
 
 ## The 14 templates
 
@@ -27,4 +27,4 @@ The editorial slide language the Master Template Generator produces. Fourteen te
 
 ## Geometry
 
-Every slide is **1920×1080**. `SlideFrame` auto-scales to its container (`fit="width"`) for preview; pass `fit="none"` to render at true size for PDF/PPTX export. Editorial margins: 140px side, 160px top. Only two templates are dark (Section Divider, Exit) — everything else is white with a 120px hairline grid.
+Every slide is **1920×1080**. `SlideFrame` auto-scales to its container (`fit="width"`) for preview; pass `fit="none"` to render at true size for PDF/PPTX export. Editorial margins: 140px side, 160px top. Only two templates are dark (Section Divider, Exit); everything else is white with a 120px hairline grid.

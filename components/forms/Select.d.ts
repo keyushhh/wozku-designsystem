@@ -5,13 +5,13 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
   label?: string;
   hint?: string;
   error?: string;
-  /** Option list — plain strings or {value,label}. */
+  /** Option list - plain strings or {value,label}. */
   options?: (string | SelectOption)[];
   size?: 'sm' | 'md' | 'lg';
 }
 
 /**
- * Native select, brand-styled — 44px, square, emerald focus ring.
+ * Native select, brand-styled - 44px, square, emerald focus ring.
  * @dsCard group="Components"
  */
 export function Select(props: SelectProps): JSX.Element;

@@ -1,4 +1,4 @@
-Native select, brand-styled — 44px, square, emerald focus ring.
+Native select, brand-styled - 44px, square, emerald focus ring.
 
 ```jsx
 <Select label="Template" options={['Business Record','Proposal']} />

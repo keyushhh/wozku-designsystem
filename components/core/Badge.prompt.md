@@ -1,4 +1,4 @@
-Compact status / category label — badge, tag, or pill.
+Compact status / category label - badge, tag, or pill.
 
 ```jsx
 <Badge tone="brand">Primary</Badge>

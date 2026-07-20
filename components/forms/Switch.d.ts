@@ -7,7 +7,7 @@ export interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
 }
 
 /**
- * Pill toggle switch — emerald track when on.
+ * Pill toggle switch - emerald track when on.
  * @dsCard group="Components"
  */
 export function Switch(props: SwitchProps): JSX.Element;

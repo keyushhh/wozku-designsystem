@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from '../core/Icon';
 
 /**
- * Select — native select wrapped for brand styling. 44px control height,
+ * Select - native select wrapped for brand styling. 44px control height,
  * square corners, emerald focus ring, mono chevron.
  */
 export function Select({ label, hint, error, options = [], value, onChange, disabled = false, size = 'md', style, id, ...rest }) {

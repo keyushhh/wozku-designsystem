@@ -1,4 +1,4 @@
-Slide top HUD — mono section label left, slide number right, over a hairline rule.
+Slide top HUD - mono section label left, slide number right, over a hairline rule.
 
 ```jsx
 <HudBar label="Executive Summary" num="04" />

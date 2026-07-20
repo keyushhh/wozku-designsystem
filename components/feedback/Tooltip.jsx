@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Tooltip — dark hover label. Wraps its trigger children; shows on hover/focus.
+ * Tooltip - dark hover label. Wraps its trigger children; shows on hover/focus.
  * Positions above by default.
  */
 export function Tooltip({ label, placement = 'top', children, style, ...rest }) {

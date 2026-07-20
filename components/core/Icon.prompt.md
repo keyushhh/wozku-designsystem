@@ -1,4 +1,4 @@
-Curated Lucide line-icon wrapper — render a product glyph by name in currentColor.
+Curated Lucide line-icon wrapper - render a product glyph by name in currentColor.
 
 ```jsx
 <Icon name="share" size={15} />

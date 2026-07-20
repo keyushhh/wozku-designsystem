@@ -1,4 +1,4 @@
-Editorial eyebrow label with a leading emerald rule — opens nearly every slide and section.
+Editorial eyebrow label with a leading emerald rule - opens nearly every slide and section.
 
 ```jsx
 <Eyebrow>Executive Summary</Eyebrow>

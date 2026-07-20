@@ -1,4 +1,4 @@
-/* Wozku Master Presentation — the 14 slide templates, faithfully recreated from
+/* Wozku Master Presentation - the 14 slide templates, faithfully recreated from
    PresentationCanvas.tsx and populated with the PlanView sample Business Record.
    Exposes window.WozkuSlides. Depends on the DS bundle (SlideFrame, Eyebrow,
    HudBar, MetricValue) being loaded first. */
@@ -92,7 +92,7 @@
         h('div', { style: { flex: 1, padding: '160px 140px 140px 100px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: 'var(--neutral-50)' } },
           h(Eyebrow, null, 'Target State'),
           h('h2', { style: { ...DISPLAY, fontSize: 72, fontWeight: 600, margin: '30px 0 40px', color: 'var(--neutral-900)', whiteSpace: 'pre-line' } }, 'Persistent\nAmplification.'),
-          h('p', { style: { fontSize: 32, lineHeight: 1.5, color: 'var(--neutral-900)' } }, 'With Wozku partner advocacy, every channel partner becomes a persistent amplification channel — each logs in with their company domain, sees only the PlanView posts created for them, and shares to LinkedIn.'))));
+          h('p', { style: { fontSize: 32, lineHeight: 1.5, color: 'var(--neutral-900)' } }, 'With Wozku partner advocacy, every channel partner becomes a persistent amplification channel; each logs in with their company domain, sees only the PlanView posts created for them, and shares to LinkedIn.'))));
   }
 
   /* ---- s6 Data Monument ---- */
@@ -177,7 +177,7 @@
         h('div', { style: { flex: 1, padding: 140, display: 'flex', flexDirection: 'column', justifyContent: 'center' } },
           h(Eyebrow, null, 'Insight'),
           h('h2', { style: { ...DISPLAY, fontSize: 100, fontWeight: 600, margin: '30px 0', color: 'var(--neutral-900)' } }, 'Every Partner is a Channel.'),
-          h('p', { style: bodyMuted }, 'Each partner logs in with their company email and sees only the posts created for them — embedded PlanView posts, shorts, and podcast assets, ready to share.')),
+          h('p', { style: bodyMuted }, 'Each partner logs in with their company email and sees only the posts created for them - embedded PlanView posts, shorts, and podcast assets, ready to share.')),
         h('div', { style: { flex: 1.2, background: 'var(--neutral-100)', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' } },
           h('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--neutral-400)', textTransform: 'uppercase', letterSpacing: '0.12em' } }, 'Image Asset Placeholder'),
           h('div', { style: { position: 'absolute', inset: 0, background: 'linear-gradient(90deg,#fff 0%,transparent 20%)' } }))));
@@ -186,7 +186,7 @@
   /* ---- s11 Process Architecture ---- */
   function ProcessSlide() {
     const steps = [
-      { t: 'Import', d: 'Upload the partner CSV — names, email domains, and the partner mapping for each organisation.' },
+      { t: 'Import', d: 'Upload the partner CSV - names, email domains, and the partner mapping for each organisation.' },
       { t: 'Map', d: 'Each partner logs in with their company email and sees only the posts created for them.' },
       { t: 'Amplify', d: 'Partners share to LinkedIn; global and per-partner leaderboards track shares, clicks, and engagement.' },
     ];
@@ -224,7 +224,7 @@
       h('div', { style: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 140px', position: 'relative', zIndex: 10 } },
         h(Eyebrow, null, 'Key Insight'),
         h('h1', { style: { ...DISPLAY, fontSize: 110, fontWeight: 700, margin: '30px 0 60px', color: 'var(--neutral-900)' } },
-          '"The partner ecosystem approach has more legs than events — leveraging the networks of our partners to get the PlanView name out there."'),
+          '"The partner ecosystem approach has more legs than events - leveraging the networks of our partners to get the PlanView name out there."'),
         h('div', { style: { display: 'flex', alignItems: 'center', gap: 30 } },
           h('div', { style: { width: 80, height: 80, background: 'var(--neutral-200)', borderRadius: '50%' } }),
           h('div', null,

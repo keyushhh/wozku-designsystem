@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from '../core/Icon';
 
 /**
- * UploadZone — the shell's Source Material dropzone. Dashed border, upload
+ * UploadZone - the shell's Source Material dropzone. Dashed border, upload
  * glyph, bold filename/title + mono subline. Hover and dragging states tint
  * to the emerald wash. Square corners, explicit min-height.
  */

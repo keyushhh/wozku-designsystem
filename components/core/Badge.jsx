@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Badge / Tag / Pill — compact status + category label. Rounded-full pill by
+ * Badge / Tag / Pill - compact status + category label. Rounded-full pill by
  * default (matches the source's rounded-[9999px] chips). Tones map to the
  * semantic + brand palettes; `subtle` is the soft-fill variant used most.
  */

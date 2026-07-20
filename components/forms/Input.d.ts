@@ -5,7 +5,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   label?: string;
   /** Helper text below the field. */
   hint?: string;
-  /** Error message — swaps border/halo to the error palette. */
+  /** Error message - swaps border/halo to the error palette. */
   error?: string;
   /** sm 36px · md 44px · lg 52px. */
   size?: 'sm' | 'md' | 'lg';

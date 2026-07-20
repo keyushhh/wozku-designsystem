@@ -76,7 +76,7 @@ function App(){
 
       {editing && (
         <div style={{position:'fixed',bottom:28,left:'calc(50% + 118px)',transform:'translateX(-50%)',display:'flex',alignItems:'center',gap:14,padding:'10px 12px 10px 18px',background:'var(--neutral-900)',color:'#fff',boxShadow:'var(--shadow-soft)',zIndex:100}}>
-          <span style={{fontFamily:'var(--font-mono)',fontSize:11,textTransform:'uppercase',letterSpacing:'0.12em',color:'rgba(255,255,255,0.75)'}}>Editing mode — click any text on a slide</span>
+          <span style={{fontFamily:'var(--font-mono)',fontSize:11,textTransform:'uppercase',letterSpacing:'0.12em',color:'rgba(255,255,255,0.75)'}}>Editing mode - click any text on a slide</span>
           <Button variant="secondary" size="sm" onClick={()=>setEditing(false)} style={{background:'#fff',color:'var(--neutral-900)'}}>Save Changes</Button>
           <Button variant="ghost" size="sm" onClick={()=>setEditing(false)} style={{color:'#fff',border:'1px solid rgba(255,255,255,0.3)'}}>Discard</Button>
         </div>

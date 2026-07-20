@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Eyebrow — the editorial label with a leading rule that opens nearly every
+ * Eyebrow - the editorial label with a leading rule that opens nearly every
  * slide and section. Mono, uppercase, emerald, wide tracking.
  */
 

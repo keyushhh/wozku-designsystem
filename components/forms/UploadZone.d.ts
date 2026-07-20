@@ -3,7 +3,7 @@ import React from 'react';
 export interface UploadZoneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrop'> {
   /** Idle title. Default "Upload Document". */
   title?: string;
-  /** Selected filename — shown bold with a "Click to replace" subline. */
+  /** Selected filename - shown bold with a "Click to replace" subline. */
   filename?: string;
   /** Idle subline. Default "Markdown (.md)". */
   subtext?: string;
@@ -16,7 +16,7 @@ export interface UploadZoneProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 }
 
 /**
- * Dashed drag-and-drop upload zone — the shell's Source Material input.
+ * Dashed drag-and-drop upload zone - the shell's Source Material input.
  * @dsCard group="Components"
  */
 export function UploadZone(props: UploadZoneProps): JSX.Element;

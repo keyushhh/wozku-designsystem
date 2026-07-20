@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Switch — pill toggle. Emerald track when on. This is the one deliberately
+ * Switch - pill toggle. Emerald track when on. This is the one deliberately
  * rounded control in an otherwise square system (a toggle reads as a switch).
  */
 export function Switch({ label, checked, disabled = false, onChange, style, ...rest }) {

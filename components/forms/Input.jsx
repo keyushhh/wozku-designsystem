@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Input — text field primitive. 44px control height (the shell's
+ * Input - text field primitive. 44px control height (the shell's
  * modal-control-height), square corners, hairline border. Focus draws the
  * emerald ring + soft halo; error swaps to the error palette.
  */

@@ -13,7 +13,7 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
   name: IconName;
   /** Square px size. Default 16. */
   size?: number;
-  /** Stroke weight — 2 default; 1.5 for large glyphs, 2.5 for chevrons. */
+  /** Stroke weight - 2 default; 1.5 for large glyphs, 2.5 for chevrons. */
   strokeWidth?: number;
 }
 

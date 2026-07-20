@@ -1,4 +1,4 @@
-Editorial action button for the Wozku shell and deck chrome — mostly square corners, neutral-900 primary CTA, emerald `brand` variant.
+Editorial action button for the Wozku shell and deck chrome - mostly square corners, neutral-900 primary CTA, emerald `brand` variant.
 
 ```jsx
 <Button variant="primary" iconLeft="upload">Upload Document</Button>

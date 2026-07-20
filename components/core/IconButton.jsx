@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from './Icon';
 
 /**
- * Square icon-only button — the hover-action control used in the slide nav
+ * Square icon-only button - the hover-action control used in the slide nav
  * (hide/show, duplicate, delete) and toolbars. 24–28px hit area, neutral by
  * default with tone variants.
  */
