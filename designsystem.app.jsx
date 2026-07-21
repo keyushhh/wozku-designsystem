@@ -60,7 +60,7 @@ const NAV = [
   ['Components', null],
   ['Buttons','buttons'],['Inputs & Selection','forms'],['Badges & Tags','badges'],['Cards','cards'],['Tabs','tabs'],['Feedback','feedback'],['Presentation','presentation'],
   ['Patterns', null],
-  ['App Shell','appshell'],['Slide Templates','slidetemplates'],
+  ['Slide Templates','generator'],
 ];
 
 /* ----------------------------- primitives ----------------------------- */
@@ -349,8 +349,8 @@ function PresentationSection() {
       React.createElement('div', { style: { padding: '260px 140px 0' } }, React.createElement(Eyebrow, null, 'Data Monument'),
         React.createElement('div', { style: { marginTop: 40 } }, React.createElement(MetricValue, { value: '2.0', unit: 'M', heading: 'Total potential reach in one campaign week.' })))));
 }
-function PatternCard({ href, title, desc, tag }) {
-  return React.createElement('a', { href, style: { display: 'block', border: '1px solid var(--border-default)', background: 'var(--surface-default)', padding: 24, textDecoration: 'none', color: 'inherit', transition: 'border-color .15s' },
+function PatternCard({ href, title, desc, tag, target, rel }) {
+  return React.createElement('a', { href, target, rel, style: { display: 'block', border: '1px solid var(--border-default)', background: 'var(--surface-default)', padding: 24, textDecoration: 'none', color: 'inherit', transition: 'border-color .15s' },
     onMouseEnter: (e) => e.currentTarget.style.borderColor = 'var(--brand-500)', onMouseLeave: (e) => e.currentTarget.style.borderColor = 'var(--border-default)' },
     React.createElement(Badge, { tone: 'brand' }, tag),
     React.createElement('h3', { style: { fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 600, margin: '14px 0 8px', color: 'var(--text-primary)' } }, title),
@@ -463,10 +463,8 @@ function App() {
         React.createElement(TabsSection, null),
         React.createElement(FeedbackSection, null),
         React.createElement(PresentationSection, null),
-        React.createElement(Section, { id: 'appshell', kicker: 'Patterns', title: 'App Shell', intro: 'The Master Template Generator - sidebar, slide nav, presentation canvas, and edit toolbar.' },
-          React.createElement(PatternCard, { href: 'ui_kits/master-template-generator/index.html', tag: 'UI Kit', title: 'Master Template Generator', desc: 'The full interactive application shell, composed from these components.' })),
-        React.createElement(Section, { id: 'slidetemplates', kicker: 'Patterns', title: 'Slide Templates', intro: 'The 14-template Master Presentation - the editorial deck the product generates.' },
-          React.createElement(PatternCard, { href: 'slides/index.html', tag: 'Deck', title: 'Master Presentation · 14 templates', desc: 'Cover, Executive Summary, Data Monument, Metrics, Roadmap, Quote, Exit and more.' }),
+        React.createElement(Section, { id: 'generator', kicker: 'Patterns', title: 'Master Template Generator', intro: 'The live application - sidebar, slide nav, presentation canvas, and edit toolbar - turning a Business Record into the 14-template Master Presentation.' },
+          React.createElement(PatternCard, { href: 'https://wozku-ppt.vercel.app', target: '_blank', rel: 'noopener', tag: 'App', title: 'Master Template Generator', desc: 'The live, actively-developed generator - opens in a new tab.' }),
           React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 } },
             React.createElement(FileDownload, { href: 'templates/master-presentation/MasterPresentation.pptx', label: 'Download .pptx', hint: 'Download the 14-template Master Presentation as an editable, font-embedded PowerPoint file - opens in PowerPoint, Google Slides, and Canva.' }),
             React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' } }, 'Editable starting point - fonts embedded, real text boxes, ready for PowerPoint / Google Slides / Canva'))),

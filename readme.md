@@ -87,8 +87,7 @@ So this design system **formalizes emerald as THE brand color** and **light mode
 
 **Components** (`components/`) - reusable primitives distilled from the source; grouped under `core/`, `forms/`, `presentation/`. See each directory's card. Full inventory in the "Components" section below.
 
-**UI kits** (`ui_kits/`)
-- `master-template-generator/` - the app shell: sidebar, upload panel, slide nav, editing toolbar, share/export.
+**Master Template Generator** - the real, live application (a separate repo, deployed at https://wozku-ppt.vercel.app); linked directly from the "Master Template Generator" section rather than recreated here.
 
 **Slides** (`slides/`) - sample renders of the 14-template Master Presentation (Cover, Index, Executive Summary, Section Divider, Two-Column Context, Data Monument, Metrics Dashboard, Comparative Table, Strategic Roadmap, Image Editorial, Process Architecture, Global Reach Map, Featured Quote, Exit).
 

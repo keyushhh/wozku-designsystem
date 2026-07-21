@@ -2,7 +2,7 @@
 
 The editorial slide language the Master Template Generator produces. Fourteen templates, recreated from `PresentationCanvas.tsx` and populated with the PlanView sample Business Record.
 
-- **`index.html`** - the full 14-slide deck, vertically stacked (open this to view).
+- **`deck.html`** - the full 14-slide deck, vertically stacked (open this to view).
 - **`slideRenderers.jsx`** - all 14 slide components, exported to `window.WozkuSlides`. Depends on the DS bundle (`SlideFrame`, `Eyebrow`, `HudBar`, `MetricValue`). Plain `React.createElement` (no JSX transform needed).
 - **`<Name>.html`** - one card per template for the Design System → Slides tab.
 
