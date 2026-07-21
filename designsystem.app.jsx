@@ -162,6 +162,13 @@ function FontDownload({ href, name }) {
     React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
 }
 
+function FileDownload({ href, label, hint }) {
+  const [h, setH] = React.useState(false);
+  return React.createElement('a', { href, download: true, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: hint, style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
+    label,
+    React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
+}
+
 function TypeSection({ push }) {
   const fonts = [['Space Grotesk','var(--font-display)','Display · headlines · numerals','assets/fonts/SpaceGrotesk.zip'],['Satoshi','var(--font-sans)','Interface · body · forms','assets/fonts/Satoshi.zip'],['JetBrains Mono','var(--font-mono)','Labels · metadata · numbers','assets/fonts/JetBrainsMono.zip']];
   return React.createElement(Section, { id: 'type', kicker: 'Foundations', title: 'Typography', intro: 'Three families, three strict roles. Space Grotesk leads, Satoshi carries the reading, JetBrains Mono handles metadata. Try the tester below.' },
@@ -459,7 +466,10 @@ function App() {
         React.createElement(Section, { id: 'appshell', kicker: 'Patterns', title: 'App Shell', intro: 'The Master Template Generator - sidebar, slide nav, presentation canvas, and edit toolbar.' },
           React.createElement(PatternCard, { href: 'ui_kits/master-template-generator/index.html', tag: 'UI Kit', title: 'Master Template Generator', desc: 'The full interactive application shell, composed from these components.' })),
         React.createElement(Section, { id: 'slidetemplates', kicker: 'Patterns', title: 'Slide Templates', intro: 'The 14-template Master Presentation - the editorial deck the product generates.' },
-          React.createElement(PatternCard, { href: 'slides/index.html', tag: 'Deck', title: 'Master Presentation · 14 templates', desc: 'Cover, Executive Summary, Data Monument, Metrics, Roadmap, Quote, Exit and more.' })),
+          React.createElement(PatternCard, { href: 'slides/index.html', tag: 'Deck', title: 'Master Presentation · 14 templates', desc: 'Cover, Executive Summary, Data Monument, Metrics, Roadmap, Quote, Exit and more.' }),
+          React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 } },
+            React.createElement(FileDownload, { href: 'templates/master-presentation/MasterPresentation.pptx', label: 'Download .pptx', hint: 'Download the 14-template Master Presentation as an editable, font-embedded PowerPoint file - opens in PowerPoint, Google Slides, and Canva.' }),
+            React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' } }, 'Editable starting point - fonts embedded, real text boxes, ready for PowerPoint / Google Slides / Canva'))),
         React.createElement('footer', { style: { borderTop: '1px solid var(--border-default)', paddingTop: 28, marginTop: 24, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-faint)', display: 'flex', justifyContent: 'space-between' } },
           React.createElement('span', null, 'WOZKU DESIGN SYSTEM'),
           React.createElement('span', null, 'PROPRIETARY AND CONFIDENTIAL'))),

@@ -92,6 +92,8 @@ So this design system **formalizes emerald as THE brand color** and **light mode
 
 **Slides** (`slides/`) - sample renders of the 14-template Master Presentation (Cover, Index, Executive Summary, Section Divider, Two-Column Context, Data Monument, Metrics Dashboard, Comparative Table, Strategic Roadmap, Image Editorial, Process Architecture, Global Reach Map, Featured Quote, Exit).
 
+**Templates** (`templates/master-presentation/`) - `MasterPresentation.dc.html` (live reference) plus a downloadable `MasterPresentation.pptx`: the same 14-slide deck as a fully editable, font-embedded PowerPoint file (opens in PowerPoint, Google Slides, and Canva). Regenerated from the Master Template Generator's default (unfilled) deck - re-export and replace this file whenever the generator's templates change.
+
 **Assets** (`assets/`) - Wozku wordmark (black/white), logo mark, avatars, India map, LinkedIn glyph.
 
 **Skill** - `SKILL.md` makes this folder usable as a downloadable Agent Skill.

@@ -15,7 +15,7 @@ Wozku is an advocacy marketing platform; its flagship internal product is the **
 - `components/**` - React primitives (Button, IconButton, Badge, Card, Icon, Input, UploadZone, Eyebrow, HudBar, SlideFrame, MetricValue). Each has a `.d.ts` (props), `.prompt.md` (usage), and a card HTML.
 - `slides/` - the 14 Master Presentation templates (`slideRenderers.jsx` + per-slide cards + a full deck `index.html`).
 - `ui_kits/master-template-generator/` - the interactive app-shell recreation.
-- `templates/master-presentation/` - an editable proposal-deck starting point.
+- `templates/master-presentation/` - an editable proposal-deck starting point (`MasterPresentation.dc.html` reference + a downloadable `MasterPresentation.pptx` - fully editable, font-embedded, opens in PowerPoint/Google Slides/Canva).
 - `assets/` - Wozku wordmark (black/white), logo mark, avatars, India map, LinkedIn glyph.
 
 ## How to work
