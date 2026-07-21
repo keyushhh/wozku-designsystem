@@ -162,9 +162,9 @@ function FontDownload({ href, name }) {
     React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
 }
 
-function FileDownload({ href, label, hint }) {
+function FileDownload({ href, label, hint, target, rel, download = true }) {
   const [h, setH] = React.useState(false);
-  return React.createElement('a', { href, download: true, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: hint, style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
+  return React.createElement('a', { href, download, target, rel, onMouseEnter: () => setH(true), onMouseLeave: () => setH(false), title: hint, style: { display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: h ? 'var(--pure-white)' : 'var(--text-primary)', background: h ? 'var(--brand-600)' : 'transparent', border: '1px solid ' + (h ? 'var(--brand-600)' : 'var(--border-strong)'), padding: '9px 16px', transition: 'background .15s ease, color .15s ease, border-color .15s ease', cursor: 'pointer' } },
     label,
     React.createElement('span', { style: { fontSize: 14, lineHeight: 1, color: h ? 'var(--pure-white)' : 'var(--text-brand)' } }, '↓'));
 }
@@ -466,7 +466,7 @@ function App() {
         React.createElement(Section, { id: 'generator', kicker: 'Patterns', title: 'Master Template Generator', intro: 'The live application - sidebar, slide nav, presentation canvas, and edit toolbar - turning a Business Record into the 14-template Master Presentation.' },
           React.createElement(PatternCard, { href: 'https://wozku-ppt.vercel.app', target: '_blank', rel: 'noopener', tag: 'App', title: 'Master Template Generator', desc: 'The live, actively-developed generator - opens in a new tab.' }),
           React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 } },
-            React.createElement(FileDownload, { href: 'templates/master-presentation/MasterPresentation.pptx', label: 'Download .pptx', hint: 'Download the 14-template Master Presentation as an editable, font-embedded PowerPoint file - opens in PowerPoint, Google Slides, and Canva.' }),
+            React.createElement(FileDownload, { href: 'https://wozku-ppt.vercel.app', download: false, target: '_blank', rel: 'noopener', label: 'Download .pptx', hint: 'Opens the live Master Template Generator - use its Review & Export modal to download the current deck as an editable, font-embedded PowerPoint file.' }),
             React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' } }, 'Editable starting point - fonts embedded, real text boxes, ready for PowerPoint / Google Slides / Canva'))),
         React.createElement('footer', { style: { borderTop: '1px solid var(--border-default)', paddingTop: 28, marginTop: 24, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-faint)', display: 'flex', justifyContent: 'space-between' } },
           React.createElement('span', null, 'WOZKU DESIGN SYSTEM'),
