@@ -28,7 +28,7 @@ export function MetricValue({ value, unit, heading, valueSize = 420, headingSize
           fontWeight: 600,
           lineHeight: 0.85,
           letterSpacing: '-0.05em',
-          marginTop: -20,
+          marginTop: 24,
           color: 'var(--neutral-900)',
         }}>
           {heading}

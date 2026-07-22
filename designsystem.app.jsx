@@ -89,19 +89,40 @@ function Panel({ children, style }) {
 }
 
 /* ------------------------------ sections ------------------------------ */
-function ColorTable({ rows, push }) {
-  return React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
-    rows.map((r, i) => React.createElement('div', {
-      key: r.token, onClick: () => copy(r.token, push), title: 'Copy token',
-      style: { display: 'grid', gridTemplateColumns: '48px 1fr 130px 130px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
-      React.createElement('span', { style: { width: 34, height: 34, borderRadius: 0, background: r.hex, border: '1px solid var(--border-default)' } }),
-      React.createElement('span', { style: { color: 'var(--text-primary)', fontWeight: 500 } }, r.token),
-      React.createElement('span', { style: { color: 'var(--text-secondary)', textTransform: 'uppercase' } }, r.hex),
-      React.createElement('span', { style: { color: 'var(--text-muted)' } }, r.rgb),
-      React.createElement('span', { style: { color: 'var(--text-faint)', display: 'inline-flex' } }, React.createElement(Icon, { name: 'copy', size: 14 })))));
+function ColorTable({ rows, push, theme }) {
+  const ref = useRef(null);
+  const [resolved, setResolved] = useState({});
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const out = {};
+    el.querySelectorAll('[data-swatch]').forEach((s) => {
+      const m = getComputedStyle(s).backgroundColor.match(/\d+(\.\d+)?/g);
+      if (m && m.length >= 3) {
+        const [r, g, b] = m.slice(0, 3).map((n) => Math.round(+n));
+        out[s.getAttribute('data-swatch')] = {
+          hex: '#' + [r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase(),
+          rgb: `${r} · ${g} · ${b}`,
+        };
+      }
+    });
+    setResolved(out);
+  }, [theme, rows]);
+  return React.createElement('div', { ref, style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)' } },
+    rows.map((r, i) => {
+      const rv = resolved[r.token] || { hex: r.hex, rgb: r.rgb };
+      return React.createElement('div', {
+        key: r.token, onClick: () => copy(r.token, push), title: 'Copy token',
+        style: { display: 'grid', gridTemplateColumns: '48px 1fr 130px 130px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
+        React.createElement('span', { 'data-swatch': r.token, style: { width: 34, height: 34, borderRadius: 0, background: `var(${r.token})`, border: '1px solid var(--border-default)', boxShadow: 'inset 0 0 0 1px rgba(128,128,128,0.12)' } }),
+        React.createElement('span', { style: { color: 'var(--text-primary)', fontWeight: 500 } }, r.token),
+        React.createElement('span', { style: { color: 'var(--text-secondary)', textTransform: 'uppercase' } }, rv.hex),
+        React.createElement('span', { style: { color: 'var(--text-muted)' } }, rv.rgb),
+        React.createElement('span', { style: { color: 'var(--text-faint)', display: 'inline-flex' } }, React.createElement(Icon, { name: 'copy', size: 14 })));
+    }));
 }
 function AliasTable({ push }) {
-  return React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
+  return React.createElement('div', { style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)' } },
     ALIASES.map((a, i) => React.createElement('div', {
       key: a[0], onClick: () => copy(a[0], push), title: 'Copy token',
       style: { display: 'grid', gridTemplateColumns: '48px 1fr 160px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
@@ -111,19 +132,19 @@ function AliasTable({ push }) {
       React.createElement('span', { style: { color: 'var(--text-faint)', display: 'inline-flex' } }, React.createElement(Icon, { name: 'copy', size: 14 })))));
 }
 
-function ColorSection({ push }) {
-  return React.createElement(Section, { id: 'color', kicker: 'Foundations', title: 'Color', intro: 'Emerald is the single brand accent; everything else is a near-monochrome neutral scale. Click any row to copy its token.' },
+function ColorSection({ push, theme }) {
+  return React.createElement(Section, { id: 'color', kicker: 'Foundations', title: 'Color', intro: 'Emerald is the single brand accent; everything else is a near-monochrome neutral scale. Swatches and values reflect the active theme - the light tint steps resolve to dark washes in dark mode. Click any row to copy its token.' },
     React.createElement(Sub, null, 'Brand · Emerald (primary)'),
-    React.createElement(ColorTable, { rows: scaleRows('brand', [50,100,200,300,400,500,600,700,800,900,950]), push }),
+    React.createElement(ColorTable, { rows: scaleRows('brand', [50,100,200,300,400,500,600,700,800,900,950]), push, theme }),
     React.createElement(Sub, null, 'Accent · Leaf (secondary)'),
-    React.createElement(ColorTable, { rows: scaleRows('accent', [50,100,200,300,400,500,600,700,800,900]), push }),
+    React.createElement(ColorTable, { rows: scaleRows('accent', [50,100,200,300,400,500,600,700,800,900]), push, theme }),
     React.createElement(Sub, null, 'Neutral'),
-    React.createElement(ColorTable, { rows: scaleRows('neutral', [0,50,100,150,200,300,400,500,600,700,800,900,950]), push }),
+    React.createElement(ColorTable, { rows: scaleRows('neutral', [0,50,100,150,200,300,400,500,600,700,800,900,950]), push, theme }),
     React.createElement(Sub, null, 'Semantic'),
     React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 } },
       ['success','warning','error','info'].map((g) => React.createElement('div', { key: g },
         React.createElement('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--text-faint)', margin: '0 0 6px 2px' } }, g),
-        React.createElement(ColorTable, { rows: scaleRows(g, [50,100,500,600,700]), push })))),
+        React.createElement(ColorTable, { rows: scaleRows(g, [50,100,500,600,700]), push, theme })))),
     React.createElement(Sub, null, 'Semantic aliases'),
     React.createElement(AliasTable, { push }));
 }
@@ -184,7 +205,7 @@ function TypeSection({ push }) {
         React.createElement('div', { style: { fontSize: 22 } }, GLYPHS.lower),
         React.createElement('div', { style: { fontSize: 22, color: 'var(--text-secondary)' } }, GLYPHS.num + '   ' + GLYPHS.punct)))),
     React.createElement(Sub, null, 'Type scale - each role in its real family'),
-    React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
+    React.createElement('div', { style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)' } },
       TYPE_SCALE.map((t, i) => React.createElement('div', { key: t[0], style: { display: 'grid', gridTemplateColumns: '210px 1fr 210px', alignItems: 'center', gap: 20, padding: '16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none' } },
         React.createElement('div', null,
           React.createElement('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-primary)', fontWeight: 500 } }, t[0]),
@@ -195,7 +216,7 @@ function TypeSection({ push }) {
 
 function SpacingSection() {
   return React.createElement(Section, { id: 'spacing', kicker: 'Foundations', title: 'Spacing', intro: 'A 4px base grid drives every gap, pad, and margin. Consistent rhythm is what makes layouts feel engineered.' },
-    React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
+    React.createElement('div', { style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)' } },
       SPACING.map((s, i) => React.createElement('div', { key: s[0], style: { display: 'grid', gridTemplateColumns: '90px 1fr 140px', alignItems: 'center', gap: 20, padding: '10px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none' } },
         React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-primary)' } }, 'space-' + s[0]),
         React.createElement('span', { style: { height: 16, width: s[1], background: 'var(--brand-500)' } }),
@@ -225,7 +246,7 @@ function MotionSection() {
         React.createElement('div', { style: { position: 'relative', flex: 1, height: 8, background: 'var(--neutral-100)' } },
           React.createElement('div', { style: { position: 'absolute', top: -6, left: go ? 'calc(100% - 20px)' : 0, width: 20, height: 20, background: 'var(--brand-500)', borderRadius: '50%', transition: 'left 300ms cubic-bezier(.4,0,.2,1)' } })),
         React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' } }, '300ms · standard')),
-      React.createElement('div', { style: { border: '1px solid var(--border-default)' } },
+      React.createElement('div', { style: { border: '1px solid var(--border-default)', background: 'var(--surface-default)' } },
         MOTION.map((m, i) => React.createElement('div', { key: m[0], style: { display: 'grid', gridTemplateColumns: '120px 1fr 1fr', gap: 16, padding: '10px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', fontFamily: 'var(--font-mono)', fontSize: 12 } },
           React.createElement('span', { style: { color: 'var(--text-primary)' } }, m[0]),
           React.createElement('span', { style: { color: 'var(--text-secondary)' } }, m[1]),
@@ -338,13 +359,13 @@ function FeedbackSection() {
         React.createElement(Toast, { tone: 'success', title: 'Deck generated', message: '14 slides built from your Business Record.' }),
         React.createElement(Toast, { tone: 'error', title: 'Import failed', message: 'Missing required frontmatter: client.' }))));
 }
-function PresentationSection() {
+function PresentationSection({ dark = false }) {
   return React.createElement(Section, { id: 'presentation', kicker: 'Components', title: 'Presentation primitives', intro: 'The editorial building blocks of the Master Presentation; the deck is its own design system on top of these.' },
     React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 } },
       React.createElement(Panel, null, React.createElement(Sub, null, 'Eyebrow'), React.createElement(Eyebrow, null, 'Executive Summary'), React.createElement('div', { style: { height: 10 } }), React.createElement(Eyebrow, { size: 10 }, 'Part 01')),
       React.createElement(Panel, { style: { position: 'relative' } }, React.createElement(Sub, null, 'HUD bar'), React.createElement('div', { style: { position: 'relative', height: 40 } }, React.createElement(HudBar, { label: 'Strategic Context', num: '05', position: 'static' })))),
     React.createElement(Sub, null, 'Slide frame + metric monument'),
-    React.createElement(SlideFrame, { glow: true },
+    React.createElement(SlideFrame, { glow: true, dark: dark },
       React.createElement(HudBar, { label: 'Performance Metric', num: '06' }),
       React.createElement('div', { style: { padding: '260px 140px 0' } }, React.createElement(Eyebrow, null, 'Data Monument'),
         React.createElement('div', { style: { marginTop: 40 } }, React.createElement(MetricValue, { value: '2.0', unit: 'M', heading: 'Total potential reach in one campaign week.' })))));
@@ -409,7 +430,12 @@ function figmaExport() {
 function App() {
   const [push, toastNode] = useToast();
   const [active, setActive] = useState('overview');
+  const [theme, setThemeState] = useState(() => (window.WozkuTheme ? window.WozkuTheme.get() : 'light'));
   const mainRef = useRef(null);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setThemeState(window.WozkuTheme ? window.WozkuTheme.set(next) : next);
+  };
   useEffect(() => {
     const ids = NAV.filter((n) => n[1]).map((n) => n[1]);
     const io = new IntersectionObserver((entries) => {
@@ -420,18 +446,21 @@ function App() {
   }, []);
   const goto = (id) => { const el = document.getElementById(id); const c = mainRef.current; if (el && c) c.scrollTo({ top: el.offsetTop - 20, behavior: 'smooth' }); };
 
-  return React.createElement('div', { style: { display: 'flex', height: '100vh', background: 'var(--surface-canvas)' } },
+  return React.createElement('div', { style: { display: 'flex', height: '100vh', background: 'transparent' } },
     /* sidebar */
     React.createElement('aside', { style: { width: 272, flexShrink: 0, borderRight: '1px solid var(--border-default)', background: 'var(--surface-default)', display: 'flex', flexDirection: 'column', height: '100%' } },
       React.createElement('div', { style: { padding: '24px 24px 20px', borderBottom: '1px solid var(--border-subtle)' } },
-        React.createElement('img', { src: 'assets/logo-black.png', alt: 'Wozku', style: { height: 26 } }),
+        React.createElement('img', { src: theme === 'dark' ? 'assets/logo-white.png' : 'assets/logo-black.png', alt: 'Wozku', style: { height: 26 } }),
         React.createElement('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '.16em', color: 'var(--text-muted)', marginTop: 12 } }, 'Design System · v1.0')),
       React.createElement('nav', { style: { flex: 1, overflowY: 'auto', padding: '16px 12px' } },
         NAV.map((n, i) => n[1] === null
           ? React.createElement('div', { key: i, style: { fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.16em', color: 'var(--text-faint)', padding: '18px 12px 8px' } }, n[0])
           : React.createElement('a', { key: i, href: '#' + n[1], onClick: (e) => { e.preventDefault(); goto(n[1]); },
-              style: { display: 'block', padding: '8px 12px', fontFamily: 'var(--font-sans)', fontSize: 13.5, textDecoration: 'none', fontWeight: active === n[1] ? 600 : 500, color: active === n[1] ? 'var(--brand-700)' : 'var(--text-secondary)', background: active === n[1] ? 'var(--brand-50)' : 'transparent', borderLeft: `2px solid ${active === n[1] ? 'var(--brand-500)' : 'transparent'}` } }, n[0]))),
+              style: { display: 'block', padding: '8px 12px', fontFamily: 'var(--font-sans)', fontSize: 13.5, textDecoration: 'none', fontWeight: active === n[1] ? 600 : 500, color: active === n[1] ? 'var(--state-selected-fg)' : 'var(--text-secondary)', background: active === n[1] ? 'var(--state-selected)' : 'transparent', borderLeft: `2px solid ${active === n[1] ? 'var(--brand-500)' : 'transparent'}` } }, n[0]))),
       React.createElement('div', { style: { padding: 16, borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 8 } },
+        React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 2px 8px' } },
+          React.createElement('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--text-muted)' } }, 'Dark mode'),
+          React.createElement(Switch, { checked: theme === 'dark', onChange: toggleTheme, 'aria-label': 'Toggle dark mode' })),
         React.createElement(Button, { variant: 'primary', size: 'sm', fullWidth: true, iconLeft: 'download', onClick: figmaExport }, 'Export Figma Tokens'),
         React.createElement('a', { href: 'Brand Guidelines.html', style: { textDecoration: 'none' } }, React.createElement(Button, { variant: 'outline', size: 'sm', fullWidth: true, style: { pointerEvents: 'none' } }, 'Brand Guidelines')))),
     /* main */
@@ -449,7 +478,7 @@ function App() {
           React.createElement('div', { style: { display: 'flex', gap: 12, marginTop: 40 } },
             React.createElement(Button, { variant: 'primary', iconLeft: 'download', onClick: figmaExport }, 'Export Figma Tokens'),
             React.createElement(Button, { variant: 'outline', onClick: () => goto('color') }, 'Browse foundations'))),
-        React.createElement(ColorSection, { push }),
+        React.createElement(ColorSection, { push, theme }),
         React.createElement(TypeSection, { push }),
         React.createElement(SpacingSection, null),
         React.createElement(RadiusSection, null),
@@ -462,7 +491,7 @@ function App() {
         React.createElement(CardsSection, null),
         React.createElement(TabsSection, null),
         React.createElement(FeedbackSection, null),
-        React.createElement(PresentationSection, null),
+        React.createElement(PresentationSection, { dark: theme === 'dark' }),
         React.createElement(Section, { id: 'generator', kicker: 'Patterns', title: 'Master Template Generator', intro: 'The live application - sidebar, slide nav, presentation canvas, and edit toolbar - turning a Business Record into the 14-template Master Presentation.' },
           React.createElement(PatternCard, { href: 'https://wozku-ppt.vercel.app', target: '_blank', rel: 'noopener', tag: 'App', title: 'Master Template Generator', desc: 'The live, actively-developed generator - opens in a new tab.' }),
           React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 } },

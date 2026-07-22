@@ -1,10 +1,14 @@
 /* ============================================================
-   WOZKU - COLOR TOKENS
-   Light mode only. Emerald is the canonical brand color.
+   WOZKU - COLOR TOKENS (light theme / defaults)
+   Emerald is the canonical brand color.
    Base primitives first, then semantic aliases so components
    target meaning, not palette steps.
    Derived verbatim from the Master Template Generator's
    theme-emerald preset + neutral scale (tokens.css).
+   Dark theme lives in colors-dark.css, which overrides these
+   under :root[data-theme="dark"]. Because components target the
+   semantic aliases below, both themes work with no component
+   changes.
    ============================================================ */
 
 :root {
@@ -141,4 +145,13 @@
   /* Grid / editorial hairlines used in the presentation */
   --grid-line: var(--neutral-200);
   --grid-line-subtle: var(--neutral-100);
+
+  /* Ambient background system (grid overlay + emerald glow orb).
+     Replicated from the Master Template Generator so the app,
+     specimen pages, and slides share one background language.
+     Overridden for dark in colors-dark.css. */
+  --grid-line-color: rgba(0, 0, 0, 0.03);
+  --grid-cell-size: 120px;
+  --glow-bg: radial-gradient(circle, color-mix(in srgb, var(--brand-500) 8%, transparent) 0%, transparent 70%);
+  --glow-filter: none;
 }

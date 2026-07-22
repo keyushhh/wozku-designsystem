@@ -42,17 +42,17 @@ export function SlideFrame({ children, dark = false, showGrid = true, glow = fal
         fontFamily: 'var(--font-sans)',
       }}
     >
-      {showGrid && !dark && (
+      {showGrid && (
         <div style={{
           position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none',
-          backgroundImage: 'linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)',
-          backgroundSize: '120px 120px',
+          backgroundImage: 'linear-gradient(var(--grid-line-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px)',
+          backgroundSize: 'var(--grid-cell-size, 120px) var(--grid-cell-size, 120px)',
         }} />
       )}
-      {glow && !dark && (
+      {glow && (
         <div style={{
-          position: 'absolute', top: -300, right: -300, width: 1400, height: 1400, zIndex: -1, pointerEvents: 'none',
-          background: 'radial-gradient(circle, color-mix(in srgb, var(--brand-500) 8%, transparent) 0%, transparent 70%)',
+          position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 900, height: 900, zIndex: -1, pointerEvents: 'none',
+          background: 'var(--glow-bg)', filter: 'var(--glow-filter)',
         }} />
       )}
       {children}

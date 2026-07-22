@@ -25,7 +25,7 @@ export function Tooltip({ label, placement = 'top', children, style, ...rest }) 
       {show && (
         <span style={{
           position: 'absolute', ...pos, zIndex: 'var(--z-toast)', whiteSpace: 'nowrap',
-          background: 'var(--neutral-900)', color: '#fff',
+          background: 'var(--surface-inverse)', color: 'var(--text-inverse)',
           fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.04em',
           padding: '6px 10px', borderRadius: 'var(--radius-sharp)', boxShadow: 'var(--shadow-md)',
           pointerEvents: 'none',

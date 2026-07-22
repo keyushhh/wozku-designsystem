@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="omelette-owns-print" content="true">
 <title>Wozku - Brand Guidelines</title>
+<script src="theme-init.js"></script>
 <link rel="stylesheet" href="styles.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -100,12 +101,40 @@ html,body{background:#c9c9c9;font-family:var(--font-sans);color:var(--neutral-90
 .gridovl{position:absolute;inset:56px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .gridovl div{background:color-mix(in srgb,var(--brand-500) 10%,transparent);border:1px solid color-mix(in srgb,var(--brand-500) 22%,transparent)}
 
+/* ---------- Ambient emerald orbs ---------- */
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(90px)}
+body::before{top:-16vh;right:-10vw;width:52vw;height:52vw;background:radial-gradient(circle,color-mix(in srgb,var(--brand-500) 12%,transparent),transparent 70%)}
+body::after{bottom:-20vh;left:-8vw;width:46vw;height:46vw;background:radial-gradient(circle,color-mix(in srgb,var(--brand-600) 10%,transparent),transparent 70%)}
+:root[data-theme="dark"] body::before{background:radial-gradient(circle,color-mix(in srgb,var(--brand-500) 22%,transparent),transparent 70%)}
+:root[data-theme="dark"] body::after{background:radial-gradient(circle,color-mix(in srgb,var(--brand-400) 15%,transparent),transparent 70%)}
+.book{position:relative;z-index:1}
+.backbar{z-index:100}
+
+/* ---------- Dark edition ----------
+   White "paper" pages go dark so the token-driven text (which flips
+   light) stays readable; the emerald cover / gradient panels keep
+   their deep brand look. */
+:root[data-theme="dark"] body{background:#0a0a0a}
+:root[data-theme="dark"] .page:not(.cover):not(.chapter){background:#161616}
+:root[data-theme="dark"] .chapter{background:#000}
+:root[data-theme="dark"] .kvis{background:#111}
+:root[data-theme="dark"] .shadowbox{background:#f2f2f2}
+:root[data-theme="dark"] .pcard{border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .dot{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+:root[data-theme="dark"] .backbar{background:#1a1a1a !important;box-shadow:0 2px 4px rgba(0,0,0,.5),0 12px 32px -12px rgba(0,0,0,.7) !important}
+/* keep the "on light" logo demo genuinely light so the black wordmark reads */
+:root[data-theme="dark"] .logo-card.on-light{background:#fbfbfb;border-color:#e5e5e5}
+:root[data-theme="dark"] .logo-card.on-light .tag{color:#737373}
+/* the "on brand" gradient uses --brand-700, which lightens in dark - pin it deep */
+:root[data-theme="dark"] .logo-card.on-brand{background:linear-gradient(135deg,#047857,#064e3b)}
+
 @media print{
   @page{size:1200px 750px;margin:0}
   html,body{background:#fff}
   .book{padding:0;gap:0}
   .page{box-shadow:none;page-break-after:always;break-after:page}
   .backbar{display:none !important}
+  body::before,body::after{display:none !important}
 }
 </style>
 </head>
@@ -229,11 +258,11 @@ html,body{background:#c9c9c9;font-family:var(--font-sans);color:var(--neutral-90
           <div class="top"><div class="name">Leaf</div><div class="role">Secondary</div></div>
           <div class="specs">--accent-500<b>Hex</b>#22C55E<b>RGB</b>34 · 197 · 94</div>
         </div>
-        <div class="pcard" style="background:var(--neutral-950);color:#fff">
+        <div class="pcard" style="background:#0a0a0a;color:#fff">
           <div class="top"><div class="name">Ink</div><div class="role">Black</div></div>
           <div class="specs">--neutral-950<b>Hex</b>#0A0A0A<b>RGB</b>10 · 10 · 10</div>
         </div>
-        <div class="pcard" style="background:#fff;color:var(--neutral-900)">
+        <div class="pcard" style="background:#fff;color:#171717">
           <div class="top"><div class="name">Paper</div><div class="role">White</div></div>
           <div class="specs">--neutral-0<b>Hex</b>#FFFFFF<b>RGB</b>255 · 255 · 255</div>
         </div>

@@ -791,8 +791,8 @@ function Tooltip({
       ...pos,
       zIndex: 'var(--z-toast)',
       whiteSpace: 'nowrap',
-      background: 'var(--neutral-900)',
-      color: '#fff',
+      background: 'var(--surface-inverse)',
+      color: 'var(--text-inverse)',
       fontFamily: 'var(--font-mono)',
       fontSize: 11,
       letterSpacing: '0.04em',
@@ -1486,7 +1486,7 @@ function MetricValue({
       fontWeight: 600,
       lineHeight: 0.85,
       letterSpacing: '-0.05em',
-      marginTop: -20,
+      marginTop: 24,
       color: 'var(--neutral-900)'
     }
   }, heading));
@@ -1543,25 +1543,27 @@ function SlideFrame({
       transform: fit === 'none' ? undefined : `scale(${scale})`,
       fontFamily: 'var(--font-sans)'
     }
-  }, showGrid && !dark && /*#__PURE__*/React.createElement("div", {
+  }, showGrid && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
       inset: 0,
       zIndex: -1,
       pointerEvents: 'none',
-      backgroundImage: 'linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)',
-      backgroundSize: '120px 120px'
+      backgroundImage: 'linear-gradient(var(--grid-line-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px)',
+      backgroundSize: 'var(--grid-cell-size, 120px) var(--grid-cell-size, 120px)'
     }
-  }), glow && !dark && /*#__PURE__*/React.createElement("div", {
+  }), glow && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
-      top: -300,
-      right: -300,
-      width: 1400,
-      height: 1400,
+      top: '50%',
+      left: '50%',
+      transform: 'translate(-50%, -50%)',
+      width: 900,
+      height: 900,
       zIndex: -1,
       pointerEvents: 'none',
-      background: 'radial-gradient(circle, color-mix(in srgb, var(--brand-500) 8%, transparent) 0%, transparent 70%)'
+      background: 'var(--glow-bg)',
+      filter: 'var(--glow-filter)'
     }
   }), children);
   if (fit === 'none') return frame;

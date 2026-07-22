@@ -1,5 +1,5 @@
 <!-- @dsCard group="Components" viewport="700x430" name="Presentation · Eyebrow, HUD, Slide frame, Metric" subtitle="The editorial slide primitives" -->
-<!DOCTYPE html><html><head><meta charset="UTF-8"><link rel="stylesheet" href="../../styles.css">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><script src="../../theme-init.js"></script><link rel="stylesheet" href="../../styles.css">
 <style>body{margin:0;background:var(--surface-canvas);font-family:var(--font-sans);color:var(--text-primary)}
 #r{padding:22px 26px;display:flex;flex-direction:column;gap:18px}
 .lab{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-faint)}
@@ -12,21 +12,22 @@
 <body><div id="r"></div>
 <script type="text/babel">
 const { Eyebrow, HudBar, SlideFrame, MetricValue } = window.WozkuDesignSystem_e71b95;
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
 function Demo(){return(
 <>
  <div className="two">
   <div><div className="lab" style={{marginBottom:10}}>Eyebrow</div>
-   <div style={{background:'#fff',border:'1px solid var(--border-default)',padding:'18px 20px',display:'flex',flexDirection:'column',gap:14}}>
+   <div style={{background:'var(--surface-default)',border:'1px solid var(--border-default)',padding:'18px 20px',display:'flex',flexDirection:'column',gap:14}}>
     <Eyebrow>Executive Summary</Eyebrow>
     <Eyebrow size={10}>Part 01</Eyebrow>
    </div></div>
   <div><div className="lab" style={{marginBottom:10}}>HUD bar</div>
-   <div style={{position:'relative',background:'#fff',border:'1px solid var(--border-default)',height:74}}>
+   <div style={{position:'relative',background:'var(--surface-default)',border:'1px solid var(--border-default)',height:74}}>
     <HudBar label="Strategic Context" num="05" style={{top:18,left:20,right:20}} />
    </div></div>
  </div>
- <div><div className="lab" style={{marginBottom:10}}>Slide frame - light (glow) · metric monument inside</div>
-  <SlideFrame glow>
+ <div><div className="lab" style={{marginBottom:10}}>Slide frame (glow) · metric monument inside</div>
+  <SlideFrame glow dark={dark}>
    <HudBar label="Performance Metric" num="06" />
    <div style={{padding:'260px 140px 0'}}>
     <Eyebrow>Data Monument</Eyebrow>
