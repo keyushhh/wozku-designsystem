@@ -26,7 +26,7 @@
             'Activating the PlanView partner ecosystem across APAC through structured advocacy campaigns.'))),
       h('div', { style: { position: 'absolute', bottom: 60, left: 80, right: 80, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--neutral-400)', zIndex: 10 } },
         h('span', null, 'PROPRIETARY AND CONFIDENTIAL'),
-        h('img', { src: AB + 'logo-black.png', style: { height: 30 } })));
+        h('img', { src: AB + 'logo-black.svg', style: { height: 30 } })));
   }
 
   /* ---- s2 Index ---- */
@@ -68,7 +68,7 @@
   function SectionDividerSlide() {
     return h(SlideFrame, { dark: true, showGrid: false },
       h('div', { style: { position: 'absolute', top: 60, left: 80, zIndex: 10 } },
-        h('img', { src: AB + 'logo-white.png', style: { height: 30 } })),
+        h('img', { src: AB + 'logo-white.svg', style: { height: 30 } })),
       h('div', { style: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', position: 'relative', zIndex: 10 } },
         h(Eyebrow, { center: true }, 'Section Marker'),
         h('h1', { style: { ...DISPLAY, fontSize: 240, fontWeight: 700, color: '#fff', marginTop: 30 } }, 'Partner Advocacy.'),
@@ -237,7 +237,7 @@
     const contacts = ['hello@wozku.com', '@wozku', 'www.wozku.com'];
     return h(SlideFrame, { dark: true, showGrid: false },
       h('div', { style: { position: 'absolute', top: 60, left: 80, zIndex: 10 } },
-        h('img', { src: AB + 'logo-white.png', style: { height: 30 } })),
+        h('img', { src: AB + 'logo-white.svg', style: { height: 30 } })),
       h('div', { style: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 140, position: 'relative', zIndex: 10 } },
         h(Eyebrow, null, 'Next Steps'),
         h('h1', { style: { ...DISPLAY, fontSize: 240, fontWeight: 700, color: '#fff', margin: '30px 0' } }, 'Thank You.'),

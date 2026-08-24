@@ -450,7 +450,7 @@ function App() {
     /* sidebar */
     React.createElement('aside', { style: { width: 272, flexShrink: 0, borderRight: '1px solid var(--border-default)', background: 'var(--surface-default)', display: 'flex', flexDirection: 'column', height: '100%' } },
       React.createElement('div', { style: { padding: '24px 24px 20px', borderBottom: '1px solid var(--border-subtle)' } },
-        React.createElement('img', { src: theme === 'dark' ? 'assets/logo-white.png' : 'assets/logo-black.png', alt: 'Wozku', style: { height: 26 } }),
+        React.createElement('img', { src: theme === 'dark' ? 'assets/logo-white.svg' : 'assets/logo-black.svg', alt: 'Wozku', style: { height: 26 } }),
         React.createElement('div', { style: { fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '.16em', color: 'var(--text-muted)', marginTop: 12 } }, 'Design System · v1.0')),
       React.createElement('nav', { style: { flex: 1, overflowY: 'auto', padding: '16px 12px' } },
         NAV.map((n, i) => n[1] === null

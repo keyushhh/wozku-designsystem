@@ -3229,7 +3229,7 @@ function App() {
       borderBottom: '1px solid var(--border-subtle)'
     }
   }, React.createElement('img', {
-    src: 'assets/logo-black.png',
+    src: 'assets/logo-black.svg',
     alt: 'Wozku',
     style: {
       height: 26
@@ -3522,7 +3522,7 @@ try { (() => {
         zIndex: 10
       }
     }, h('span', null, 'PROPRIETARY AND CONFIDENTIAL'), h('img', {
-      src: AB + 'logo-black.png',
+      src: AB + 'logo-black.svg',
       style: {
         height: 30
       }
@@ -3662,7 +3662,7 @@ try { (() => {
         zIndex: 10
       }
     }, h('img', {
-      src: AB + 'logo-white.png',
+      src: AB + 'logo-white.svg',
       style: {
         height: 30
       }
@@ -4334,7 +4334,7 @@ try { (() => {
         zIndex: 10
       }
     }, h('img', {
-      src: AB + 'logo-white.png',
+      src: AB + 'logo-white.svg',
       style: {
         height: 30
       }
@@ -4527,7 +4527,7 @@ try { (() => {
         borderBottom: '1px solid var(--neutral-150)'
       }
     }, h('img', {
-      src: '../../assets/logo-black.png',
+      src: '../../assets/logo-black.svg',
       alt: 'Wozku',
       style: {
         width: 110,
