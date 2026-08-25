@@ -116,7 +116,7 @@ function ColorTable({ rows, push, theme }) {
         style: { display: 'grid', gridTemplateColumns: '48px 1fr 130px 130px 24px', alignItems: 'center', gap: 16, padding: '12px 16px', borderTop: i ? '1px solid var(--border-subtle)' : 'none', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 13 } },
         React.createElement('span', { 'data-swatch': r.token, style: { width: 34, height: 34, borderRadius: 0, background: `var(${r.token})`, border: '1px solid var(--border-default)', boxShadow: 'inset 0 0 0 1px rgba(128,128,128,0.12)' } }),
         React.createElement('span', { style: { color: 'var(--text-primary)', fontWeight: 500 } }, r.token),
-        React.createElement('span', { style: { color: 'var(--text-secondary)', textTransform: 'uppercase' } }, rv.hex),
+        React.createElement('span', { onClick: (e) => { e.stopPropagation(); copy(rv.hex, push); }, title: 'Copy hex', style: { color: 'var(--text-secondary)', textTransform: 'uppercase', cursor: 'pointer' } }, rv.hex),
         React.createElement('span', { style: { color: 'var(--text-muted)' } }, rv.rgb),
         React.createElement('span', { style: { color: 'var(--text-faint)', display: 'inline-flex' } }, React.createElement(Icon, { name: 'copy', size: 14 })));
     }));
